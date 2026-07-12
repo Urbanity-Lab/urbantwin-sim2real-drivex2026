@@ -99,17 +99,18 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .logo-strip a:hover img { border-color: var(--text-dim); }
 @media (max-width: 640px) { .title-row { flex-wrap: wrap; } .logo-strip img { height: 56px; } }
 
-/* DriveX workshop text lockup — used where a partner logo would go */
-.drivex-lockup {
+/* DriveX workshop text lockup — used where a partner logo would go.
+   Selector needs .logo-strip prefix to out-specify `.logo-strip a` (display: block; line-height: 0). */
+.logo-strip a.drivex-lockup {
   display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 3px;
   height: clamp(2.2rem, 6.6vw, 5rem); padding: 0 clamp(10px, 1.6vw, 18px);
   border: 1px solid var(--line); border-radius: 10px; background: var(--ink-900);
   font-family: "Space Grotesk", sans-serif; line-height: 1.1; white-space: nowrap;
 }
-.drivex-lockup:hover { text-decoration: none; border-color: var(--text-dim); }
+.logo-strip a.drivex-lockup:hover { text-decoration: none; border-color: var(--text-dim); }
 .drivex-lockup .dx-top { font-weight: 700; color: var(--text); font-size: clamp(0.7rem, 1.5vw, 1.05rem); }
 .drivex-lockup .dx-bot { font-family: "IBM Plex Mono", monospace; font-size: clamp(0.52rem, 1vw, 0.72rem); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
-@media (max-width: 640px) { .drivex-lockup { height: 56px; } }
+@media (max-width: 640px) { .logo-strip a.drivex-lockup { height: 56px; } }
 
 /* hero dates timeline strip */
 .hero-dates { margin-top: 34px; border-top: 2px solid var(--line); padding-top: 18px; display: grid; grid-template-columns: repeat(6, auto); justify-content: space-between; gap: 14px; }
